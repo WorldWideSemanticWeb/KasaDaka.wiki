@@ -14,6 +14,7 @@ Once your SIP phone is correctly configured, log on into the BlackBox and displa
 
 In this screenshot the IP is `10.98.52.3`. Use your SIP phone to call to `sip:testing@10.98.52.3` and you will be hearing the [sound of the country side around '-Hertogenbosch](http://www.freesound.org/people/klankbeeld/sounds/269490/) :-) While you are enjoying it, you can press 1 to switch to hearing a beep and 2 to terminate the call. You can also just wait until the end of the sound file.
 
+Troubleshooting: if your SIP phone works but you can not connect to the blackbox it is probably because of the way the networked in configured in the virtualbox. Try to switch from the default "NAT" setting to the "Bridge" mode, restart the network in the blackbox and try again.
 
 # Hack it
 There are several things you can do starting from this
