@@ -1,3 +1,6 @@
+# I can not call the VirtualBox image
+If your SIP phone works but you can not connect to the blackbox it is probably because of the way the networked in configured in the virtualbox. Try to switch from the default "NAT" setting to the "Bridge" mode, restart the network in the blackbox and try again.
+
 # Asterisk does not react to calls
 Two things likely to happen, either asterisk is not running at all or it is running but could not read the configuration files. First ensure it is correctly running by restarting the service and check the status
 
