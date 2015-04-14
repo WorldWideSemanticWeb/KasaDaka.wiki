@@ -2,7 +2,14 @@ This page is about modifying what happens when you call Asterisk
 
 # Asterisk language for menu
 
-(to be completed)
+This is the default dialplan that is playing the nature sounds and waiting for input is available there: https://raw.githubusercontent.com/WorldWideSemanticWeb/BlackBox/master/etc/asterisk/extensions.conf
+
+It is made of sections containing lines starting with `exten =>`. Let's look at `[default]`:
+
+    [default]
+    exten => _.,1,Goto(menu,s,1)
+
+The first part of what follows `exten =>` is a pattern that has to match a caller or sequence number. The string `_.` means "match anything". This way you may phone to the blackbox with `sip:testing@<IP>` and replace `testing` by anything you like. The digit that follows is the  sequence number, the one indicate that this exten action will be the first thing to do when finding a matching caller. The last bit is the action to take. `Goto(menu,s,1)` means jump to the section `menu` at the first line starting with `exten => s,1`
 
 # Creating your own content
 
