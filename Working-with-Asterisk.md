@@ -1,5 +1,11 @@
 This page is about modifying what happens when you call Asterisk
 
+# Asterisk language for menu
+
+(to be completed)
+
+# Creating your own content
+
 ## Change the phone menu 
 The software taking care of answering the phone is called "Asterisk". All the relevant configuration files are in `/etc/asterisk`. If you want to change the menu you have to play around with the file `extensions.conf` in that directory. Don't forget to reload the dialplan after every modification ! You do it this way:
     
