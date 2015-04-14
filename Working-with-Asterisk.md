@@ -1,6 +1,6 @@
 This page is about modifying what happens when you call Asterisk
 
-# Asterisk language for menu
+# Asterisk dialplan
 
 ## Default dialplan
 
