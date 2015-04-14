@@ -5,6 +5,9 @@ If you are using the command line, `mcedit` is a nice simple editor. For example
 
 When working from the graphical environment provided on the Blackbox+Ekiga virtual image there is a graphical editor called `gedit`. Working with mcedit in a terminal works also fine.
 
+## Managing files
+To manage files around you may use all the Unix commands (`ls`, `mv`, `rm`, ...) or use the tool `mc` which provides a convenient dual-panel interface to manage all the content of system
+
 ## Restarting a service
 This can be done via `invoke-rc.d` or by directly using the matching service script:
 
