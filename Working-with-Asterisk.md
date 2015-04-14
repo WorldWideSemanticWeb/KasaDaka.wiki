@@ -2,14 +2,45 @@ This page is about modifying what happens when you call Asterisk
 
 # Asterisk language for menu
 
+## Default dialplan
+
 This is the default dialplan that is playing the nature sounds and waiting for input is available there: https://raw.githubusercontent.com/WorldWideSemanticWeb/BlackBox/master/etc/asterisk/extensions.conf
 
-It is made of sections containing lines starting with `exten =>`. Let's look at `[default]`:
+It is made of sections containing lines starting with `exten =>`. Let's look at `[default]` which is the section Asterisk will use whenever someone calls :
 
     [default]
     exten => _.,1,Goto(menu,s,1)
 
-The first part of what follows `exten =>` is a pattern that has to match a caller or sequence number. The string `_.` means "match anything". This way you may phone to the blackbox with `sip:testing@<IP>` and replace `testing` by anything you like. The digit that follows is the  sequence number, the one indicate that this exten action will be the first thing to do when finding a matching caller. The last bit is the action to take. `Goto(menu,s,1)` means jump to the section `menu` at the first line starting with `exten => s,1`
+The first part of what follows `exten =>` is a pattern that has to match a caller or sequence number. The string `_.` means "match anything". This way you may phone to the blackbox with `sip:testing@<IP>` and replace `testing` by anything you like. The digit that follows is the  sequence number, the one indicate that this exten action will be the first thing to do when finding a matching caller. The last bit is the action to take. `Goto(menu,s,1)` means jump to the section `menu` at the first line starting with `exten => s,1`.
+
+The section `menu` starts with a header 
+
+    [menu]
+
+There is then a first command which just rings back for 2 seconds. This can be useful to re-ensure the user that something is about to happen
+
+    exten => s,1,Ringing
+
+Asterisk then answers the call. You can notice than here instead of using the sequence number 2 it says `n` for "next". This is easier than using the number and having to change all of them if a new command need to be inserted somewhere
+
+    exten => s,n,Answer
+
+We then play the background music. This command does not block the processing and Asterisk will directly move to the next one. If you wish to stop the script until the music is played use command `Play` instead.
+
+    exten => s,n,Background(/var/lib/asterisk/sounds/custom/nature)
+
+Asterisk will now wait for the caller to press something
+
+    exten => s,n,WaitExten
+
+If the button pressed was 1 (notice the `s` has been replaced by `1`) we go to the submenu
+
+    exten => 1,1,Goto(submenu,s,1)
+
+If the user pressed 2 we just hangup
+
+    exten => 2,1,Hangup
+
 
 # Creating your own content
 
