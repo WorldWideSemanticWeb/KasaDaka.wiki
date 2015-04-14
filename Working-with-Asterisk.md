@@ -41,6 +41,12 @@ If the user pressed 2 we just hangup
 
     exten => 2,1,Hangup
 
+The default part of the dialplan called `submenu` just plays a beep sound and hangup
+    
+    [submenu]
+    exten => s,1,Playback(beep)
+    exten => s,n,Hangup
+
 
 # Creating your own content
 
