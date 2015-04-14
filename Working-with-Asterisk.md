@@ -47,6 +47,9 @@ The default part of the dialplan called `submenu` just plays a beep sound and ha
     exten => s,1,Playback(beep)
     exten => s,n,Hangup
 
+## More information
+* The content of the dial plan is explained on the [Wiki of Asterisk](https://wiki.asterisk.org/wiki/display/AST/Contexts%2C+Extensions%2C+and+Priorities)
+* To learn more about the `_.`, `s` and other things you can use as the first element of the extension commands to to [the documentation about pattern matching](https://wiki.asterisk.org/wiki/display/AST/Pattern+Matching)
 
 # Creating your own content
 
