@@ -1,6 +1,8 @@
-This page is about modifying what happens when you call Asterisk
+This page is about modifying what happens when you call Asterisk. All the necessary configuration files are in `/etc/asterisk`
 
 # Asterisk dialplan
+
+You will find it in `/etc/asterisk`. It's the file called `extensions.conf`
 
 ## Default dialplan
 
@@ -52,6 +54,15 @@ The default part of the dialplan called `submenu` just plays a beep sound and ha
 * To learn more about the `_.`, `s` and other things you can use as the first element of the extension commands to to [the documentation about pattern matching](https://wiki.asterisk.org/wiki/display/AST/Pattern+Matching)
 
 # Creating your own content
+
+## Record the caller
+The following submenu code will record the caller for 10 seconds and then play the recorded file back
+ 
+    [submenu]
+    exten => s,1,Playback(beep)
+    exten => s,n,Record(/tmp/asterisk-recording-${CALLERID(name)}-${CALLERID(num)}.sln,2,10,q)
+    exten => s,n,Playback(/tmp/asterisk-recording-${CALLERID(name)}-${CALLERID(num)})
+    exten => s,n,Hangup
 
 ## Change the phone menu 
 The software taking care of answering the phone is called "Asterisk". All the relevant configuration files are in `/etc/asterisk`. If you want to change the menu you have to play around with the file `extensions.conf` in that directory. Don't forget to reload the dialplan after every modification ! You do it this way:
