@@ -21,7 +21,9 @@ To manage files around you may use all the Unix commands (`ls`, `mv`, `rm`, ...)
 Virtualbox let you share files with the host system, for instance the Windows system you installed VirtualBox on. To share a directory you can use the configuration option in the settings of your image.
 ![Sharing folders](https://raw.githubusercontent.com/WorldWideSemanticWeb/BlackBox/master/img/shared.png)
 
-Check out the folder Virtualbox then mounted for you in the Linux image with the command `mount`. If it is not listed, you can mount it manually as root:
+Check out the folder Virtualbox then mounted for you in the Linux image with the command `mount`. There should be a line that reads something like `none on /media/sf_tmp-host type vboxsf (rw,nodev,relatime)`. This means the shared folder is available at `/media/sf_tmp-host`
+
+If it is not mounted automatically you can mount it manually as root:
 
 ```sh
   mkdir -f /tmp/shared
