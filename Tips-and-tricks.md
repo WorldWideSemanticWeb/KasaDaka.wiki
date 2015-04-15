@@ -7,7 +7,7 @@ first get [root-acces] [1] to the file by typing
 ```
 then 
 ```sh
-    mcedit /etc/asterisk/extensions.conf
+  mcedit /etc/asterisk/extensions.conf
 ```
 When working from the graphical environment provided on the Blackbox+Ekiga virtual image there is a graphical editor called `gedit`. Working with mcedit in a terminal works also fine.
 
