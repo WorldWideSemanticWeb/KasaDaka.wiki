@@ -3,7 +3,7 @@ If you are using the command line, `mcedit` is a nice simple editor. For example
 
 first get [root-acces] [1] to the file by typing 
 ```sh
-  $sudo -s 
+  sudo -s 
 ```
 then 
 ```sh
