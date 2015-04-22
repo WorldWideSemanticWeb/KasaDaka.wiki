@@ -1,0 +1,1 @@
+This page lists what to do for setting up a Blackbox from scratch
