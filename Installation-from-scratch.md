@@ -13,8 +13,11 @@ automake -a
 DESTDIR="/usr/lib/asterisk/modules" ./configure
 make
 ```
-Install as root
+Switch to root to install the module and the configuration file, then restart asterisk
 ```sh
 make install
+cp etc/dongle.conf /etc/asterisk/
+chown asterisk:asterisk /etc/asterisk/dongle.conf
+invoke-rc.d asterisk restart
 ```
 
