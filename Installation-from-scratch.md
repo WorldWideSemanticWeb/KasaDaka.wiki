@@ -13,3 +13,8 @@ automake -a
 DESTDIR="/usr/lib/asterisk/modules" ./configure
 make
 ```
+Install as root
+```sh
+make install
+```
+
