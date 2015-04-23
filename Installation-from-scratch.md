@@ -20,4 +20,8 @@ cp etc/dongle.conf /etc/asterisk/
 chown asterisk:asterisk /etc/asterisk/dongle.conf
 invoke-rc.d asterisk restart
 ```
+Test that everything is fine
+```sh
+asterisk -rx 'dongle show devices'
+```
 
