@@ -74,6 +74,16 @@ To add more sound files and, for instance, record&play a personal prompt the bes
 
     sox input.flac -r 8k -t raw -e signed-integer -b 16 -c 1 nature.sln
 
+To convert an entire directory you can do something like
+
+```sh
+mkdir -p output
+for file in `ls *.wav`; do
+	out=${file/wav/sln}
+	sox $file -r 8k -t raw -e signed-integer -b 16 -c 1 output/$out
+done
+```
+
 Once your file is ready place it under `/var/lib/asterisk/sounds/custom` and change its owner to `asterisk:asterisk`:
   
     mv nature.sln /var/lib/asterisk/sounds/custom
