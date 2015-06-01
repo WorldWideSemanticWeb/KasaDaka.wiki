@@ -9,9 +9,12 @@ The KasaDaka is assembled from low-cost components, here is a list of what you n
 * A USB 3G dongle compatible with Chan-dongle (http://www.mifi-3g-wifi.nl/3g/4g-mifi-routers-en-modems/huawei-k3520-3g-modem-usb-dongel)
 * A flexible power-supply adapter in case there is not enough sun (https://www.pi-supply.com/product/12v-3a-power-supply-with-international-plugs/)
 
+All that amount for a bit less than 280 euros (the most expensive bit is the battery+solar panel pack).
+
+
 # More hardware links
 * Full kit http://www.watterott.com/de/Raspberry-Pi-2-RPi-Display-Bundle
-* Screen https://www.kickstarter.com/projects/pisupply/papirus-the-epaper-screen-hat-for-your-raspberry-p
+* Screen that can be used in production systems https://www.kickstarter.com/projects/pisupply/papirus-the-epaper-screen-hat-for-your-raspberry-p
 * Screen https://www.pi-supply.com/product/adafruit-16x2-lcd-keypad-kit-raspberry-pi/
 * Screen http://www.watterott.com/en/RPi-Display-B-Plus
 * Power https://www.pijuice.com/product/pijuice-solar/
