@@ -1,11 +1,17 @@
-# Full kit
-http://www.watterott.com/de/Raspberry-Pi-2-RPi-Display-Bundle
+# How to build your own KasaDaka
+The KasaDaka is assembled from low-cost components, here is a list of what you need and a link to an on-line shopping option :
+* One RaspberryPi 2 model B (https://www.pi-supply.com/product/raspberry-pi-2-model-b-newest-version/)
+* One pocket display (http://www.watterott.com/en/RPi-Display-B-Plus)
+* One Pi-Juice module and battery pack with a solar panel to charge it (https://www.pijuice.com/product/pijuice-solar/)
+* One casing big enough to pack the battery pack and the screen (https://www.pi-supply.com/product/short-crust-plus-perfect-base-raspberry-pi-b-plus/)
+* One camera module (https://www.pi-supply.com/product/raspberry-pi-camera-board-v1-3-5mp-1080p/)
 
-# Screen
-https://www.kickstarter.com/projects/pisupply/papirus-the-epaper-screen-hat-for-your-raspberry-p
-https://www.pi-supply.com/product/adafruit-16x2-lcd-keypad-kit-raspberry-pi/
 
-# Power
-https://www.pijuice.com/product/pijuice-solar/
-https://pijuice.backerkit.com/hosted_preorders/20171
+# More hardware links
+* Full kit http://www.watterott.com/de/Raspberry-Pi-2-RPi-Display-Bundle
+* Screen https://www.kickstarter.com/projects/pisupply/papirus-the-epaper-screen-hat-for-your-raspberry-p
+* Screen https://www.pi-supply.com/product/adafruit-16x2-lcd-keypad-kit-raspberry-pi/
+* Screen http://www.watterott.com/en/RPi-Display-B-Plus
+* Power https://www.pijuice.com/product/pijuice-solar/
+* https://pijuice.backerkit.com/hosted_preorders/20171
 
