@@ -53,6 +53,7 @@ And then remove packages we won't need:
 
     sudo apt-get remove lxde python3 python3-minimal 
     sudo apt-get remove libgtk-3-common libgtk2.0-common
+    sudo apt-get autoremove
 
 ## Install the packages for the Kasadaka
 
