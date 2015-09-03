@@ -5,14 +5,35 @@ It is necessary to download a Linux kernel for the RPi and the image.
 * Kernel: https://github.com/dhruvvyas90/qemu-rpi-kernel
 * Image: https://www.raspberrypi.org/downloads/raspbian/
 
-Once the files are in place, start first by converting the .img into something that can be changed:
+Once the files are in place, start first by converting the .img into the image format of Qemu :
 
     qemu-img convert -f raw -O qcow2 2015-05-05-raspbian-wheezy.img kasadaka.qcow
 
-Then launch Qemu:
+Then launch Qemu with bash as init:
 
-    qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -no-reboot -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw init=/bin/bash" -hda kasadaka.qcow
+    qemu-system-arm -cpu arm1176 -m 256 -M versatilepb -kernel kernel-qemu \
+    -no-reboot -serial stdio -hda kasadaka.qcow \
+    -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw init=/bin/bash" 
 
+We will now tweak a bit the image to make it properly work. Start by opening "/etc/ld.so.preload" to comment with a # the single line there is in it. To edit the file, do 
+
+    nano -w /etc/ld.so.preload
+
+Then we need to map the device names to the one the RPi expects. To do that edit a new udev rules file:
+
+    nano -w /etc/udev/rules.d/90-qemu.rules 
+
+and place the following content in it:
+
+    KERNEL=="sda", SYMLINK+="mmcblk0"
+    KERNEL=="sda?", SYMLINK+="mmcblk0p%n"
+    KERNEL=="sda2", SYMLINK+="root"
+
+Finally execute "sync" to be sure all the changes are persisted to disk and press Ctrl+D to shutdown the machine. Now that the image should be ready for a proper run we boot it again without using bash
+
+    qemu-system-arm -cpu arm1176 -m 256 -M versatilepb -kernel kernel-qemu \
+    -no-reboot -serial stdio -hda kasadaka.qcow \
+    -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" 
 
 # Sources
-The following documentation is inspired from https://gist.github.com/stefanozanella/4608873 , http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/ , http://www.unixmen.com/emulating-raspbian-using-qemu/
+The following documentation is inspired from https://gist.github.com/stefanozanella/4608873 , http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/ , http://www.unixmen.com/emulating-raspbian-using-qemu/, https://gist.github.com/stefanozanella/4608873 , http://www.pcsteps.com/1199-raspberry-pi-emulation-for-windows-qemu/
