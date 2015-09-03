@@ -56,13 +56,14 @@ And then remove packages we won't need:
     sudo apt-get autoremove
 
 ## Install the packages for the Kasadaka
+The Kasadaka is made a set of software connected to each other. Some of them are optional and can be installed only when some specific services need them.
 
-### Web browser
+### Web browser (Chromium)
 Services that require a Web (touch) interface will require a Web browser. Currently Chrome is the only one offering support for the HTML5 speech extensions. We install it with apt-get:
 
     sudo apt-get install chromium
 
-### Asterisk
+### Phone interface (Asterisk + extension)
 
 
 # Re-package the image
