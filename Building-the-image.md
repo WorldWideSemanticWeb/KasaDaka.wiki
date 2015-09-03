@@ -37,7 +37,12 @@ Finally execute "sync" to be sure all the changes are persisted to disk and pres
 
 # Do some basic setup
 
+
 # Update and remove some packages
+We first update everything:
+
+    sudo apt-get update
+    sudo apt-get dist-upgrade
 
 # Install the packages for the Kasadaka
 
