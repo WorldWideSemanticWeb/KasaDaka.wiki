@@ -58,4 +58,4 @@ The following documentation is inspired from
 * http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/
 * http://www.unixmen.com/emulating-raspbian-using-qemu/
 * https://gist.github.com/stefanozanella/4608873
-* http://www.pcsteps.com/1199-raspberry-pi-emulation-for-windows-qemu/
+* Very detailed guide about running Raspbian on Windows: http://www.pcsteps.com/1199-raspberry-pi-emulation-for-windows-qemu/ 
