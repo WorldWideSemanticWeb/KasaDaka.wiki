@@ -35,5 +35,22 @@ Finally execute "sync" to be sure all the changes are persisted to disk and pres
     -no-reboot -serial stdio -hda kasadaka.qcow \
     -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" 
 
+# Do some basic setup
+
+# Update and remove some packages
+
+# Install the packages for the Kasadaka
+
+# Re-package the image
+We need to first remove the specific modifications made for running in Qemu. Start with a "nano -w /etc/ld.so.preload" to re-enable the listing of libraries. Then suppress the file "/etc/udev/rules.d/90-qemu.rules". Finally convert the image back into a raw format:
+
+    qemu-img convert -f qcow2 -O raw kasadaka.qcow kasadaka.img
+
+
 # Sources
-The following documentation is inspired from https://gist.github.com/stefanozanella/4608873 , http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/ , http://www.unixmen.com/emulating-raspbian-using-qemu/, https://gist.github.com/stefanozanella/4608873 , http://www.pcsteps.com/1199-raspberry-pi-emulation-for-windows-qemu/
+The following documentation is inspired from
+* https://gist.github.com/stefanozanella/4608873
+* http://www.cnx-software.com/2012/07/31/84-mb-minimal-raspbian-armhf-image-for-raspberry-pi/
+* http://www.unixmen.com/emulating-raspbian-using-qemu/
+* https://gist.github.com/stefanozanella/4608873
+* http://www.pcsteps.com/1199-raspberry-pi-emulation-for-windows-qemu/
