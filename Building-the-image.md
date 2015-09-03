@@ -55,8 +55,13 @@ And then remove packages we won't need:
     sudo apt-get remove libgtk-3-common libgtk2.0-common
 
 ## Install the packages for the Kasadaka
+
 ### Web browser
 Services that require a Web (touch) interface will require a Web browser. Currently Chrome is the only one offering support for the HTML5 speech extensions. We install it with apt-get:
+
+    sudo apt-get install chromium
+
+### Asterisk
 
 
 # Re-package the image
