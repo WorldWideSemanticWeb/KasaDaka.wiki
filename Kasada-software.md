@@ -1,10 +1,5 @@
 The Kasadaka is made a set of software connected to each other. Some of them are optional and can be installed only when some specific services need them. This guide assumes that you have a working Raspbian setup and lists the things to do to install the Kasadaka softwares on it.
 
-### Web browser (Chromium)
-Services that require a Web (touch) interface will require a Web browser. Currently Chrome is the only one offering support for the HTML5 speech extensions. We install it with apt-get:
-
-    sudo apt-get install chromium
-
 ### Phone interface (Asterisk + extension)
 We first install Asterisk:
 ```sh
@@ -13,25 +8,39 @@ sudo apt-get install asterisk
 
 The installation of the dongle extension require a number of additional things we will remove after it is completed:
 ```sh
-apt-get install autodev
-apt-get install asterisk-dev
+sudo apt-get install build-essential automake autoconf asterisk-dev
 ```
 Compile
 ```sh
+cd /tmp
+wget https://github.com/bg111/asterisk-chan-dongle/archive/master.zip
+unzip master.zip
+cd asterisk-chan-dongle-master
 autoconf
 automake -a
 DESTDIR="/usr/lib/asterisk/modules" ./configure
 make
+sudo make install
+sudo cp etc/dongle.conf /etc/asterisk/
+sudo chown asterisk:asterisk /etc/asterisk/dongle.conf
+sudo invoke-rc.d asterisk restart
 ```
-Switch to root to install the module and the configuration file, then restart asterisk
+That's it ! We can now do a bit of clean-up
 ```sh
-make install
-cp etc/dongle.conf /etc/asterisk/
-chown asterisk:asterisk /etc/asterisk/dongle.conf
-invoke-rc.d asterisk restart
+cd ..
+sudo apt-get remove build-essential automake autoconf asterisk-dev
+rm master.zip
+rm -rf asterisk-chan-dongle-master
 ```
+
 Test that everything is fine
 ```sh
 asterisk -rx 'dongle show devices'
 ```
 
+### Web browser (Chromium)
+Services that require a Web (touch) interface will require a Web browser. Currently Chrome is the only one offering support for the HTML5 speech extensions. We install it with apt-get:
+
+    sudo apt-get install chromium
+
+We then need to make the RPi boot directly into the graphical mode with the Web browser open to the local server.
