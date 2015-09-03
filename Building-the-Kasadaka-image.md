@@ -71,3 +71,4 @@ The following documentation is inspired from
 * http://www.unixmen.com/emulating-raspbian-using-qemu/
 * https://gist.github.com/stefanozanella/4608873
 * Very detailed guide about running Raspbian on Windows: http://www.pcsteps.com/1199-raspberry-pi-emulation-for-windows-qemu/ 
+* https://wiki.openlighting.org/index.php/Building_a_Custom_Raspbian_Image
