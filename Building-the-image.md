@@ -5,7 +5,13 @@ It is necessary to download a Linux kernel for the RPi and the image.
 * Kernel: https://github.com/dhruvvyas90/qemu-rpi-kernel
 * Image: https://www.raspberrypi.org/downloads/raspbian/
 
+Once the files are in place, start first by converting the .img into something that can be changed:
 
+    qemu-img convert -f raw -O qcow2 2015-05-05-raspbian-wheezy.img kasadaka.qcow
+
+Then launch Qemu:
+
+    qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -no-reboot -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw init=/bin/bash" -hda kasadaka.qcow
 
 
 # Sources
