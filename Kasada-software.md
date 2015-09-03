@@ -6,9 +6,12 @@ Services that require a Web (touch) interface will require a Web browser. Curren
     sudo apt-get install chromium
 
 ### Phone interface (Asterisk + extension)
+We first install Asterisk:
+```sh
+sudo apt-get install asterisk
+```
 
-#### Install the channel for the dongle
-
+The installation of the dongle extension require a number of additional things we will remove after it is completed:
 ```sh
 apt-get install autodev
 apt-get install asterisk-dev
