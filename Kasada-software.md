@@ -1,4 +1,4 @@
-The Kasadaka is made a set of software connected to each other. Some of them are optional and can be installed only when some specific services need them.
+The Kasadaka is made a set of software connected to each other. Some of them are optional and can be installed only when some specific services need them. This guide assumes that you have a working Raspbian setup and lists the things to do to install the Kasadaka softwares on it.
 
 ### Web browser (Chromium)
 Services that require a Web (touch) interface will require a Web browser. Currently Chrome is the only one offering support for the HTML5 speech extensions. We install it with apt-get:
