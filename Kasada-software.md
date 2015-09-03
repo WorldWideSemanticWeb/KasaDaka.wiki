@@ -10,7 +10,7 @@ The installation of the dongle extension require a number of additional things w
 ```sh
 sudo apt-get install build-essential automake autoconf asterisk-dev
 ```
-Compile
+We compile and install the dongle extension as well as its configuration file
 ```sh
 cd /tmp
 wget https://github.com/bg111/asterisk-chan-dongle/archive/master.zip
