@@ -35,8 +35,8 @@ Finally execute "sync" to be sure all the changes are persisted to disk and pres
     -no-reboot -serial stdio -hda kasadaka.qcow \
     -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" 
 
-# Do some basic setup and updates
-## Configure
+# Setup the system
+## Basic configuration
 Open the configuration tool raspi-config:
 
     sudo raspi-config
@@ -49,7 +49,15 @@ We first update everything:
     sudo apt-get update
     sudo apt-get dist-upgrade
 
-# Install the packages for the Kasadaka
+And then remove packages we won't need:
+
+    sudo apt-get remove lxde python3 python3-minimal 
+    sudo apt-get remove libgtk-3-common libgtk2.0-common
+
+## Install the packages for the Kasadaka
+### Web browser
+Services that require a Web (touch) interface will require a Web browser. Currently Chrome is the only one offering support for the HTML5 speech extensions. We install it with apt-get:
+
 
 # Re-package the image
 We need to first remove the specific modifications made for running in Qemu. Start with a "nano -w /etc/ld.so.preload" to re-enable the listing of libraries. Then suppress the file "/etc/udev/rules.d/90-qemu.rules". Finally convert the image back into a raw format:
