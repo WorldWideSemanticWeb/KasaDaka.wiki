@@ -36,7 +36,11 @@ Finally execute "sync" to be sure all the changes are persisted to disk and pres
     -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" 
 
 # Do some basic setup
+Open the configuration tool raspi-config:
 
+    sudo raspi-config
+
+In "8 Advanced Options" enable the SSH deamon. Then in "3 Enable Boot to Desktop/Scratch" choose to boot to Desktop. Then close the tool and reboot.
 
 # Update and remove some packages
 We first update everything:
