@@ -39,6 +39,12 @@ chown asterisk:asterisk * -R
 exit
 ```
 
+We also add a music file with sound of the country side around '-Hertogenbosch posted by [klankbeeld on FreeSounds](http://www.freesound.org/people/klankbeeld/sounds/269490/) because this file is used by the default extensions.conf we just copied. We also add an example on how to send an SMS via an Web-based service.
+```sh
+cd /var/lib/asterisk/sounds
+sudo mkdir custom
+cd custom
+
 
 #### Install the dongle extension
 The installation of the dongle extension require a number of additional things we will remove after it is completed:
