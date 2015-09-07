@@ -1,5 +1,16 @@
 The Kasadaka is made a set of software connected to each other. Some of them are optional and can be installed only when some specific services need them. This guide assumes that you have a working Raspbian setup and lists the things to do to install the Kasadaka softwares on it.
 
+### General configuration
+Tweak the bash profile of root:
+```sh
+sudo -s
+cd /root
+rm .bashrc
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/root/.bashrc
+exit
+```
+
+
 ### Phone interface (Asterisk + extension)
 We first install Asterisk:
 ```sh
