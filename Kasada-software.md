@@ -24,7 +24,7 @@ We will now clean a bit the directory with the configuration files to focus on t
 ```sh
 sudo -s
 cd /etc/asterisk
-rm *
+yes|rm *
 wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/asterisk.conf
 wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/extensions.conf
 wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/http.conf
