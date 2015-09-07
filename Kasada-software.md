@@ -12,11 +12,35 @@ exit
 
 
 ### Phone interface (Asterisk + extension)
+
+#### Install Asterisk
 We first install Asterisk:
 ```sh
 sudo apt-get install asterisk
 ```
 
+#### Configure Asterisk
+We will now clean a bit the directory with the configuration files to focus on the only ones we really use. These configuration files we need activate the micro-HTTP server we will need for some services, the AMI interface that is used for Web-based services that need to interact with Asterisk, and other default configuration files.
+```sh
+sudo -s
+cd /etc/asterisk
+rm *
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/asterisk.conf
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/extensions.conf
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/http.conf
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/logger.conf
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/manager.conf
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/modules.conf
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/sip.conf
+cd manager.d
+wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/etc/asterisk/manager.d/admin.conf
+cd ..
+chown asterisk:asterisk * -R
+exit
+```
+
+
+#### Install the dongle extension
 The installation of the dongle extension require a number of additional things we will remove after it is completed:
 ```sh
 sudo apt-get install build-essential automake autoconf asterisk-dev
@@ -44,7 +68,7 @@ rm master.zip
 rm -rf asterisk-chan-dongle-master
 ```
 
-Test that everything is fine
+The following command should list the dongle if everything works fine (and the dongle is plugged in !)
 ```sh
 asterisk -rx 'dongle show devices'
 ```
