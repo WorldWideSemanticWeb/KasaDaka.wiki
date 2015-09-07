@@ -39,12 +39,25 @@ chown asterisk:asterisk * -R
 exit
 ```
 
-We also add a music file with sound of the country side around '-Hertogenbosch posted by [klankbeeld on FreeSounds](http://www.freesound.org/people/klankbeeld/sounds/269490/) because this file is used by the default extensions.conf we just copied. We also add an example on how to send an SMS via an Web-based service.
+We also add a music file with sound of the country side around '-Hertogenbosch posted by [klankbeeld on FreeSounds](http://www.freesound.org/people/klankbeeld/sounds/269490/) because this file is used by the default extensions.conf we just copied.
 ```sh
 cd /var/lib/asterisk/sounds
 sudo mkdir custom
+sudo chown asterisk:asterisk custom
 cd custom
+sudo wget https://github.com/WorldWideSemanticWeb/KasaDaka/raw/master/var/lib/asterisk/sounds/custom/nature.sln
+sudo chown asterisk:asterisk nature.sln
+```
 
+We also add an example on how to send an SMS via an Web-based service.
+```sh
+cd /var/lib/asterisk/
+sudo mkdir static-http
+sudo chown asterisk:asterisk static-http
+cd static-http
+sudo wget https://raw.githubusercontent.com/WorldWideSemanticWeb/KasaDaka/master/var/lib/asterisk/static-http/example-send-sms.html
+sudo chown asterisk:asterisk example-send-sms.html
+```
 
 #### Install the dongle extension
 The installation of the dongle extension require a number of additional things we will remove after it is completed:
