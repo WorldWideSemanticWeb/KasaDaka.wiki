@@ -93,8 +93,14 @@ asterisk -rx 'dongle show devices'
 ```
 
 ### Web browser (Chromium)
+#### Install the browser
 Services that require a Web (touch) interface will require a Web browser. Currently Chrome is the only one offering support for the HTML5 speech extensions. We install it with apt-get:
 
     sudo apt-get install chromium
 
 We then need to make the RPi boot directly into the graphical mode with the Web browser open to the local server.
+
+#### Boot to Web view
+We now need to configure the Kasadaka in order to boot directly to a web interface pointing to http://localhost/index.html
+
+*To be completed*
