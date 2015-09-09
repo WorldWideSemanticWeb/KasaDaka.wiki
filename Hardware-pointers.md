@@ -1,7 +1,7 @@
 # How to build your own KasaDaka
 The KasaDaka is assembled from low-cost components, here is a list of what you need and a link to an on-line shopping option :
 * One RaspberryPi 2 model B (https://www.pi-supply.com/product/raspberry-pi-2-model-b-newest-version/)
-* A pocket display (http://www.watterott.com/en/RPi-Display-B-Plus)
+* A pocket display (http://www.watterott.com/en/RPi-Display-B-Plus or http://www.amazon.co.uk/gp/product/B00OFLKPG4)
 * A Pi-Juice module and battery pack with a solar panel to charge it (https://www.pijuice.com/product/pijuice-solar/)
 * A casing big enough to pack the battery pack and the screen (https://www.pi-supply.com/product/short-crust-plus-perfect-base-raspberry-pi-b-plus/)
 * A camera module (https://www.pi-supply.com/product/raspberry-pi-camera-board-v1-3-5mp-1080p/)
@@ -19,4 +19,5 @@ All that amount for a bit less than 280 euros (the most expensive bit is the bat
 * Screen http://www.watterott.com/en/RPi-Display-B-Plus
 * Power https://www.pijuice.com/product/pijuice-solar/
 * https://pijuice.backerkit.com/hosted_preorders/20171
+* Small screen from Tontec : http://www.amazon.co.uk/gp/product/B00OFLKPG4
 
