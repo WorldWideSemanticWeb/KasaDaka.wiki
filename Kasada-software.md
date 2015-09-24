@@ -105,13 +105,18 @@ We now need to configure the Kasadaka in order to boot directly to a web interfa
 ```sh
 sudo apt-get install rungetty
 ```
-In /etc/inittab replace
+We create a user "kasadaka" and deactivate the password for it.
+```sh
+sudo adduser kasadaka
+sudo passwd -d kasadaka
+```
+Then, in /etc/inittab replace
 ```sh
 1:2345:respawn:/sbin/getty 38400 tty1
 ```
 by
 ```sh
-1:2345:respawn:/sbin/rungetty tty1 --autologin USERNAME 
+1:2345:respawn:/sbin/rungetty tty1 --autologin kasadaka 
 ```
 
 Documentation used:
