@@ -114,3 +114,5 @@ by
 1:2345:respawn:/sbin/rungetty tty1 --autologin USERNAME 
 ```
 
+Documentation used:
+  * http://ubuntuforums.org/showthread.php?t=31310&page=2
