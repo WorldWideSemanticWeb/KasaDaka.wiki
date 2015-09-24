@@ -101,6 +101,16 @@ Services that require a Web (touch) interface will require a Web browser. Curren
 We then need to make the RPi boot directly into the graphical mode with the Web browser open to the local server.
 
 #### Boot to Web view
-We now need to configure the Kasadaka in order to boot directly to a web interface pointing to http://localhost/index.html
+We now need to configure the Kasadaka in order to boot directly to a web interface pointing to http://localhost/index.html . To do this we first install "rungetty"
+```sh
+sudo apt-get install rungetty
+```
+In /etc/inittab replace
+```sh
+1:2345:respawn:/sbin/getty 38400 tty1
+```
+by
+```sh
+1:2345:respawn:/sbin/rungetty tty1 --autologin USERNAME 
+```
 
-*To be completed*
