@@ -112,11 +112,11 @@ sudo passwd -d kasadaka
 ```
 Then, in /etc/inittab replace
 ```sh
-1:2345:respawn:/sbin/getty 38400 tty1
+2:23:respawn:/sbin/getty 38400 tty2
 ```
 by
 ```sh
-1:2345:respawn:/sbin/rungetty tty1 --autologin kasadaka 
+2:2345:respawn:/sbin/rungetty tty2 --autologin kasadaka 
 ```
 
 Documentation used:
